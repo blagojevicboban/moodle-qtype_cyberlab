@@ -1,0 +1,67 @@
+<?php
+// This file is part of Moodle - http://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+
+/**
+ * Language strings for qtype_cyberlab, language 'en'.
+ *
+ * @package    qtype_cyberlab
+ * @copyright  2026 Boban Blagojević
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+
+$string['addstep'] = 'Add a step';
+$string['answer'] = 'Answer';
+$string['casesensitive'] = 'Case-sensitive';
+$string['cyberlabheader'] = 'CyberLab';
+$string['encoding_base64'] = 'Base64';
+$string['encoding_caesar'] = 'Caesar cipher (the shift is personal)';
+$string['encoding_hex'] = 'Hexadecimal';
+$string['error_fields'] = 'Each calculation line must be id=value, with different ids of lower-case letters and digits.';
+$string['error_nosteps'] = 'Add at least one step.';
+$string['error_pattern'] = 'A regular expression is not valid.';
+$string['error_stepempty'] = 'A step of this type needs at least one entry in the expected values.';
+$string['error_stepid'] = 'Every step needs a different id of lower-case letters and digits, starting with a letter (at most 16 characters).';
+$string['error_steptype'] = 'Unknown step type.';
+$string['error_stepweight'] = 'The weight of a step must be a positive whole number.';
+$string['error_weightssum'] = 'The weights of all steps must add up to 100.';
+$string['fixedcode'] = 'Your fixed code';
+$string['module'] = 'Exercise module';
+$string['module_help'] = 'The module of the exercise you put into the question text with the CyberLab button of the editor. It is only used to describe the question; the steps below decide the grade.';
+$string['optionnone'] = 'None';
+$string['pleaseenteranswer'] = 'Please enter an answer.';
+$string['pluginname'] = 'CyberLab';
+$string['pluginname_help'] = 'The student solves a security exercise (a cipher, a log, a vulnerable code sample) that you put into the question text. The question has graded steps: a flag, a personal flag, a list of items, a code fix, a calculation or a password policy. Every step is checked on the server and the expected values never reach the browser.';
+$string['pluginname_link'] = 'question/type/cyberlab';
+$string['pluginnameadding'] = 'Adding a CyberLab question';
+$string['pluginnameediting'] = 'Editing a CyberLab question';
+$string['pluginnamesummary'] = 'Cybersecurity exercises with a personal flag for every student, checked on the server.';
+$string['privacy:metadata'] = 'The CyberLab question type does not store any personal data beyond the question engine.';
+$string['selectitems'] = 'The items you found (separated by commas or lines)';
+$string['step_code_fix_pattern'] = 'Code fix';
+$string['step_crypto_calc'] = 'Calculation';
+$string['step_dynamic_flag'] = 'Personal flag';
+$string['step_flag'] = 'Flag or answer';
+$string['step_forensics_select'] = 'Select items';
+$string['step_password_policy'] = 'Password policy';
+$string['stepcorrect'] = 'This step is correct.';
+$string['stepid'] = 'Step id';
+$string['stepoption'] = 'Option';
+$string['steptext'] = 'Expected values';
+$string['steptext_help'] = 'One entry per line.\n\nFlag or answer: each line is an accepted answer.\nPersonal flag: leave empty; the option is how the flag is shown. Put {challenge:id} (the id of the step) into the exercise, for example into the text of a Caesar exercise, and every student gets a different cipher text; the flag is never sent in the clear.\nSelect items: the correct items, the student lists them in any order.\nCode fix: +regular expression must match the code of the student, -regular expression must not match.\nCalculation: id=expected value, or id=expected value~tolerance; the student gets a field for each id.\nPassword policy: minlength=, minentropy= (bits) and classes= (of lower case, upper case, digits and symbols).\n\nThe values stay on the server. {ip:name} in the question text becomes a personal address from a documentation range.';
+$string['steptype'] = 'Step type';
+$string['stepweight'] = 'Weight (all steps add up to 100)';
+$string['stepwrong'] = 'This step is not correct yet.';
+$string['yourpassword'] = 'A password that meets the policy (an exercise password, not one you use anywhere)';

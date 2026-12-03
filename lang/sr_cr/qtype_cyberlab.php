@@ -1,0 +1,67 @@
+<?php
+// This file is part of Moodle - http://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+
+/**
+ * Language strings for qtype_cyberlab, language 'sr_cr'.
+ *
+ * @package    qtype_cyberlab
+ * @copyright  2026 Boban Blagojević
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+
+$string['addstep'] = 'Додај корак';
+$string['answer'] = 'Одговор';
+$string['casesensitive'] = 'Разликује велика и мала слова';
+$string['cyberlabheader'] = 'CyberLab';
+$string['encoding_base64'] = 'Base64';
+$string['encoding_caesar'] = 'Цезарова шифра (померај је лични)';
+$string['encoding_hex'] = 'Хексадецимално';
+$string['error_fields'] = 'Сваки ред израчунавања мора бити ознака=вредност, са различитим ознакама од малих слова и цифара.';
+$string['error_nosteps'] = 'Додајте бар један корак.';
+$string['error_pattern'] = 'Регуларни израз није исправан.';
+$string['error_stepempty'] = 'Корак ове врсте тражи бар једну ставку у очекиваним вредностима.';
+$string['error_stepid'] = 'Сваки корак треба другачију ознаку од малих слова и цифара, која почиње словом (највише 16 знакова).';
+$string['error_steptype'] = 'Непозната врста корака.';
+$string['error_stepweight'] = 'Тежина корака мора бити позитиван цео број.';
+$string['error_weightssum'] = 'Тежине свих корака морају да дају 100.';
+$string['fixedcode'] = 'Ваш поправљени код';
+$string['module'] = 'Модул вежбе';
+$string['module_help'] = 'Модул вежбе коју убацујете у текст питања дугметом ЦyберЛаб у едитору. Служи само за опис питања; оцену одређују кораци испод.';
+$string['optionnone'] = 'Нема';
+$string['pleaseenteranswer'] = 'Унесите одговор.';
+$string['pluginname'] = 'CyberLab';
+$string['pluginname_help'] = 'Ученик решава безбедносну вежбу (шифру, лог, рањив код) коју убаците у текст питања. Питање има оцењене кораке: заставицу, личну заставицу, листу ставки, поправку кода, израчунавање или политику лозинке. Сваки корак проверава сервер и очекиване вредности никад не стижу у броwсер.';
+$string['pluginname_link'] = 'question/type/cyberlab';
+$string['pluginnameadding'] = 'Додавање CyberLab питања';
+$string['pluginnameediting'] = 'Измена CyberLab питања';
+$string['pluginnamesummary'] = 'Задаци из сајбер безбедности са личном заставицом за сваког ученика, које проверава сервер.';
+$string['privacy:metadata'] = 'Тип питања CyberLab не чува личне податке осим оних које чува сâм систем питања.';
+$string['selectitems'] = 'Ставке које сте пронашли (раздвојене зарезима или редовима)';
+$string['step_code_fix_pattern'] = 'Поправка кода';
+$string['step_crypto_calc'] = 'Израчунавање';
+$string['step_dynamic_flag'] = 'Лична заставица';
+$string['step_flag'] = 'Заставица или одговор';
+$string['step_forensics_select'] = 'Избор ставки';
+$string['step_password_policy'] = 'Политика лозинке';
+$string['stepcorrect'] = 'Овај корак је тачан.';
+$string['stepid'] = 'Ознака корака';
+$string['stepoption'] = 'Опција';
+$string['steptext'] = 'Очекиване вредности';
+$string['steptext_help'] = 'Једна ставка по реду.\n\nЗаставица или одговор: сваки ред је прихватљив одговор.\nЛична заставица: оставите празно; опција је начин приказа заставице. У вежбу ставите {цхалленге:ознака} (ознака корака), на пример у текст Цезарове вежбе, па сваки ученик добија другачији шифрат; заставица се никад не шаље отворено.\nИзбор ставки: тачне ставке, ученик их наводи било којим редом.\nПоправка кода: +регуларни израз мора да се поклопи са кодом ученика, -регуларни израз не сме.\nИзрачунавање: ознака=очекивана вредност или ознака=очекивана вредност~толеранција; ученик добија поље за сваку ознаку.\nПолитика лозинке: минленгтх=, минентропy= (бити) и цлассес= (од малих слова, великих слова, цифара и симбола).\n\nВредности остају на серверу. {ип:име} у тексту питања постаје лична адреса из документационог опсега.';
+$string['steptype'] = 'Врста корака';
+$string['stepweight'] = 'Тежина (сви кораци заједно дају 100)';
+$string['stepwrong'] = 'Овај корак још није тачан.';
+$string['yourpassword'] = 'Лозинка која испуњава политику (вежбовна лозинка, не она коју негде користите)';
