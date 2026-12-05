@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.2.1 - 2026-12-05 (stable)
+- The question type icon is the lock, as in the TinyMCE plugin.
+
 ## 0.2.0 (2026120304), 2026-12-03
 
 - Phase 4: graded steps checked on the server: flag, personal flag, select items, code fix, calculation and password policy,
