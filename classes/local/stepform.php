@@ -56,8 +56,8 @@ class stepform {
      * The step of a form row.
      *
      * Text by type: flag and forensics_select one entry per line; code_fix_pattern lines starting with + (must match) or -
-     * (must not match); crypto_calc lines id=expected or id=expected~tolerance; password_policy lines minlength=, minentropy=
-     * and classes=; dynamic_flag has no text. The option is the encoding of a dynamic flag
+     * (must not match); crypto_calc lines id=expected, id=expected~tolerance or id=calc:formula; password_policy lines
+     * minlength=, minentropy= and classes=; dynamic_flag has no text. The option is the encoding of a dynamic flag
      * or casesensitive for a case-sensitive flag.
      *
      * @param string $type
@@ -257,6 +257,9 @@ class stepform {
                 foreach ($step['fields'] as $f) {
                     if (!preg_match(self::ID_PATTERN, $f['id']) || in_array($f['id'], $ids, true) || $f['expected'] === '') {
                         return ['error_fields'];
+                    }
+                    if (calc::is_formula($f['expected']) && !calc::is_valid($f['expected'])) {
+                        return ['error_formula'];
                     }
                     $ids[] = $f['id'];
                 }
