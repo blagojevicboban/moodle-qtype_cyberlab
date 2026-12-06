@@ -47,7 +47,7 @@ class grader {
     public const FIELD_SEPARATOR = '__';
 
     /** Encodings of a personal flag. */
-    public const ENCODINGS = ['caesar', 'base64', 'hex'];
+    public const ENCODINGS = ['caesar', 'base64', 'hex', 'png'];
 
     /** Passwords that never pass a password policy. */
     private const COMMON_PASSWORDS = ['password', 'password1', '123456', '12345678', 'qwerty', 'letmein', 'welcome', 'admin',
@@ -310,6 +310,8 @@ class grader {
                 return base64_encode($flag);
             case 'hex':
                 return bin2hex($flag);
+            case 'png':
+                return stego::image($generator, $stepid, get_string('stegoalt', 'qtype_cyberlab'));
             default:
                 return generator::caesar_shift($flag, $generator->int('shift/' . $stepid, 1, 25));
         }

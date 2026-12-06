@@ -10,7 +10,7 @@ editor and adds graded steps below; every step is checked on the server and the 
 | Step type | What the student does | What the teacher enters |
 |---|---|---|
 | Flag or answer | types an answer | accepted answers, one per line (optionally case-sensitive) |
-| Personal flag | breaks a cipher text that is different for every student | encoding (Caesar with a personal shift, Base64, hex); put `{challenge:id}` into the question text |
+| Personal flag | breaks a cipher text that is different for every student | encoding (Caesar with a personal shift, Base64, hex, or a picture with the flag hidden in the low bits of the red channel); put `{challenge:id}` into the question text |
 | Select items | lists the malicious items found in a log or email | the correct items (compared as a set) |
 | Code fix | writes the fixed code | `+regex` that must match, `-regex` that must not |
 | Calculation | fills a field per value (RSA n, phi, d, shared secret, AES round, curve point) | `id=value`, `id=value~tolerance` or `id=calc:formula` for personal numbers |

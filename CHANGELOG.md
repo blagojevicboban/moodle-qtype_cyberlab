@@ -9,6 +9,8 @@
   functions can run; the editing form refuses a formula that does not read correctly.
 - AES (128, 192, 256) in PHP, round by round, as in the CyberLab workspace; tests against FIPS 197, NIST SP 800-38A and OpenSSL.
 - Fixed: the Serbian (Cyrillic) help text of the steps had the keywords turned into Cyrillic (`{challenge:id}`, `minlength=`).
+- Personal flag as a picture: the encoding "Picture" puts into `{challenge:id}` a small PNG made on the server (no GD needed) with the
+  flag in the least significant bits of the red channel; different for every student and attempt.
 
 ## 0.2.1 - 2026-12-05 (stable)
 - The question type icon is the lock, as in the TinyMCE plugin.

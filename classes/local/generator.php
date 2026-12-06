@@ -69,6 +69,17 @@ class generator {
     }
 
     /**
+     * Raw pseudo-random bytes for a label.
+     *
+     * @param string $label
+     * @param int $length number of bytes
+     * @return string
+     */
+    public function noise(string $label, int $length): string {
+        return $this->bytes($label, $length);
+    }
+
+    /**
      * An integer in [$min, $max] without modulo bias.
      *
      * @param string $label
