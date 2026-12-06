@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Personal flag as a picture: the encoding "Picture" puts into `{challenge:id}` a small PNG made on the server (no GD needed) with the
+  flag in the least significant bits of the red channel; different for every student and attempt.
+
 ## 0.2.1 - 2026-12-05 (stable)
 - The question type icon is the lock, as in the TinyMCE plugin.
 
