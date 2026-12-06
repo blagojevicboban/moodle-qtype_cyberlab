@@ -35,7 +35,10 @@ use qtype_cyberlab\local\stepform;
  */
 class qtype_cyberlab_edit_form extends question_edit_form {
     /** @var string[] Step types the form offers. */
-    public const STEP_TYPES = ['flag', 'dynamic_flag', 'forensics_select', 'code_fix_pattern', 'crypto_calc', 'password_policy'];
+    public const STEP_TYPES = [
+        'flag', 'dynamic_flag', 'forensics_select', 'code_fix_pattern',
+        'crypto_calc', 'password_policy', 'hash_crack', 'matrix', 'order',
+    ];
 
     /**
      * Add the CyberLab fields.
@@ -61,6 +64,9 @@ class qtype_cyberlab_edit_form extends question_edit_form {
         ];
         foreach (grader::ENCODINGS as $encoding) {
             $options[$encoding] = get_string('encoding_' . $encoding, 'qtype_cyberlab');
+        }
+        foreach (grader::HASH_TYPES as $hashtype) {
+            $options[$hashtype] = get_string('hashtype_' . $hashtype, 'qtype_cyberlab');
         }
         $repeated = [
             $mform->createElement('select', 'steptype', get_string('steptype', 'qtype_cyberlab'), $types),

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="category">
+    <category><text>$course$/top/Zaštita IS IV (plan 2024)/5. Sigurnost računarskih mreža</text></category>
+  </question>
+  <question type="cyberlab">
+    <name><text>5.1 Skeniranje portova u dnevniku</text></name>
+    <questiontext format="html"><text><![CDATA[<p>Pronađite IP adresu napadača u dnevniku mrežne barijere.</p><div class="cyberlab-embed" data-cyberlab='{"schema":"cyberlab-v1","preset":"port-scan"}'></div>]]></text></questiontext>
+    <defaultgrade>10.0000000</defaultgrade>
+    <config><![CDATA[{"schema":"cyberlab-v1","module":"forensics_logs","mode":"ctf","seed":"dynamic","grading":{"type":"composite","steps":[{"id":"ip","type":"flag","weight":100,"answers":["198.51.100.42"],"casesensitive":false}]}}]]></config>
+  </question>
+  <question type="cyberlab">
+    <name><text>5.2 SSH napad grubom silom</text></name>
+    <questiontext format="html"><text><![CDATA[<p>Pronađite IP adresu sa koje je izvršen uspešan root login posle serije neuspešnih pokušaja.</p><div class="cyberlab-embed" data-cyberlab='{"schema":"cyberlab-v1","preset":"ssh-bruteforce"}'></div>]]></text></questiontext>
+    <defaultgrade>10.0000000</defaultgrade>
+    <config><![CDATA[{"schema":"cyberlab-v1","module":"forensics_logs","mode":"ctf","seed":"dynamic","grading":{"type":"composite","steps":[{"id":"ip","type":"flag","weight":100,"answers":["203.0.113.45"],"casesensitive":false}]}}]]></config>
+  </question>
+  <question type="cyberlab">
+    <name><text>5.3 WEP slabost (ponovljen IV)</text></name>
+    <questiontext format="html"><text><![CDATA[<p>Koristeći crib <code>GET /</code> nad C1 XOR C2 otkrijte HTTP metodu u drugom okviru.</p><div class="cyberlab-embed" data-cyberlab='{"schema":"cyberlab-v1","preset":"wep-iv-reuse"}'></div>]]></text></questiontext>
+    <defaultgrade>10.0000000</defaultgrade>
+    <config><![CDATA[{"schema":"cyberlab-v1","module":"crypto_modern","mode":"ctf","seed":"dynamic","grading":{"type":"composite","steps":[{"id":"method","type":"flag","weight":100,"answers":["POST"],"casesensitive":false}]}}]]></config>
+  </question>
+  <question type="cyberlab">
+    <name><text>5.4 WPA2 4-way rukovanje</text></name>
+    <questiontext format="html"><text><![CDATA[<p>Pokrenite napad rečnikom na snimljeni MIC i upišite razbijenu Wi-Fi lozinku.</p><div class="cyberlab-embed" data-cyberlab='{"schema":"cyberlab-v1","preset":"wpa2-handshake"}'></div>]]></text></questiontext>
+    <defaultgrade>10.0000000</defaultgrade>
+    <config><![CDATA[{"schema":"cyberlab-v1","module":"crypto_modern","mode":"ctf","seed":"dynamic","grading":{"type":"composite","steps":[{"id":"pw","type":"flag","weight":100,"answers":["summer"],"casesensitive":false}]}}]]></config>
+  </question>
+  <question type="cyberlab">
+    <name><text>5.5 TLS 1.3 rukovanje</text></name>
+    <questiontext format="html"><text><![CDATA[<p>Koji korak TLS 1.3 rukovanja zaustavlja vezu kada server pošalje lažan sertifikat (broj koraka)?</p><div class="cyberlab-embed" data-cyberlab='{"schema":"cyberlab-v1","preset":"tls-handshake"}'></div>]]></text></questiontext>
+    <defaultgrade>10.0000000</defaultgrade>
+    <config><![CDATA[{"schema":"cyberlab-v1","module":"crypto_modern","mode":"ctf","seed":"dynamic","grading":{"type":"composite","steps":[{"id":"step","type":"flag","weight":100,"answers":["4"],"casesensitive":false}]}}]]></config>
+  </question>
+</quiz>

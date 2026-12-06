@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="category">
+    <category><text>$course$/top/Zaštita IS IV (plan 2024)/3. Infrastruktura javnih ključeva (PKI)</text></category>
+  </question>
+  <question type="cyberlab">
+    <name><text>3.1 Pregled X.509 sertifikata</text></name>
+    <questiontext format="html"><text><![CDATA[<p>Pregledajte ispravan školski sertifikat i upišite njegov <code>CN</code> (Common Name).</p><div class="cyberlab-embed" data-cyberlab='{"schema":"cyberlab-v1","preset":"x509-inspect"}'></div>]]></text></questiontext>
+    <defaultgrade>10.0000000</defaultgrade>
+    <config><![CDATA[{"schema":"cyberlab-v1","module":"crypto_modern","mode":"ctf","seed":"dynamic","grading":{"type":"composite","steps":[{"id":"cn","type":"flag","weight":100,"answers":["portal.school.example"],"casesensitive":false}]}}]]></config>
+  </question>
+  <question type="cyberlab">
+    <name><text>3.2 Opozvani sertifikat (CRL)</text></name>
+    <questiontext format="html"><text><![CDATA[<p>Pronađite serijski broj opozvanog sertifikata na CRL listi.</p><div class="cyberlab-embed" data-cyberlab='{"schema":"cyberlab-v1","preset":"x509-revoked"}'></div>]]></text></questiontext>
+    <defaultgrade>10.0000000</defaultgrade>
+    <config><![CDATA[{"schema":"cyberlab-v1","module":"crypto_modern","mode":"ctf","seed":"dynamic","grading":{"type":"composite","steps":[{"id":"serial","type":"flag","weight":100,"answers":["03a1b2c3"],"casesensitive":false}]}}]]></config>
+  </question>
+  <question type="cyberlab">
+    <name><text>3.3 GnuPG razmena ključeva</text></name>
+    <questiontext format="html"><text><![CDATA[<p>Izvezite javni ključ za <code>Alice &lt;alice@school.example&gt;</code> i navedite koja vrsta ključa se šalje paru (<code>public</code>).</p><div class="cyberlab-embed" data-cyberlab='{"schema":"cyberlab-v1","preset":"gpg-pair"}'></div>]]></text></questiontext>
+    <defaultgrade>10.0000000</defaultgrade>
+    <config><![CDATA[{"schema":"cyberlab-v1","module":"crypto_modern","mode":"ctf","seed":"dynamic","grading":{"type":"composite","steps":[{"id":"keytype","type":"flag","weight":100,"answers":["public","javni"],"casesensitive":false}]}}]]></config>
+  </question>
+  <question type="cyberlab">
+    <name><text>3.4 Let's Encrypt ACME HTTP-01</text></name>
+    <questiontext format="html"><text><![CDATA[<p>Koji prefiks URL putanje koristi ACME HTTP-01 izazov?</p><div class="cyberlab-embed" data-cyberlab='{"schema":"cyberlab-v1","preset":"acme-flow"}'></div>]]></text></questiontext>
+    <defaultgrade>10.0000000</defaultgrade>
+    <config><![CDATA[{"schema":"cyberlab-v1","module":"crypto_modern","mode":"ctf","seed":"dynamic","grading":{"type":"composite","steps":[{"id":"path","type":"flag","weight":100,"answers":["/.well-known/acme-challenge/"],"casesensitive":true}]}}]]></config>
+  </question>
+  <question type="cyberlab">
+    <name><text>3.5 Lažni Wi-Fi sertifikat</text></name>
+    <questiontext format="html"><text><![CDATA[<p>Navedite dva razloga zašto lažni Wi-Fi sertifikat pada proveru (<code>selfsigned</code>, <code>weak_sig</code>).</p><div class="cyberlab-embed" data-cyberlab='{"schema":"cyberlab-v1","preset":"fake-wifi-cert"}'></div>]]></text></questiontext>
+    <defaultgrade>10.0000000</defaultgrade>
+    <config><![CDATA[{"schema":"cyberlab-v1","module":"phishing_lab","mode":"ctf","seed":"dynamic","grading":{"type":"composite","steps":[{"id":"issues","type":"forensics_select","weight":100,"items":["selfsigned","weak_sig"]}]}}]]></config>
+  </question>
+</quiz>

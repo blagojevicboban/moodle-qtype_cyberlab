@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="category">
+    <category><text>$course$/top/Zaštita IS IV (plan 2024)/1. Uvod u informacionu bezbednost</text></category>
+  </question>
+  <question type="multichoice">
+    <name><text>1.1 CIA trijada</text></name>
+    <questiontext format="html"><text><![CDATA[<p>Koji stub CIA trijade garantuje da podaci nisu neovlašćeno izmenjeni u prenosu?</p>]]></text></questiontext>
+    <defaultgrade>2.0000000</defaultgrade>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answer fraction="0" format="html"><text><![CDATA[<p>Poverljivost (Confidentiality)</p>]]></text></answer>
+    <answer fraction="100" format="html"><text><![CDATA[<p>Integritet (Integrity)</p>]]></text></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<p>Dostupnost (Availability)</p>]]></text></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<p>Neporecivost (Non-repudiation)</p>]]></text></answer>
+  </question>
+  <question type="multichoice">
+    <name><text>1.2 Vrste napadača</text></name>
+    <questiontext format="html"><text><![CDATA[<p>Koja grupa bezbednosnih stručnjaka testira sisteme isključivo uz pisanu dozvolu vlasnika?</p>]]></text></questiontext>
+    <defaultgrade>2.0000000</defaultgrade>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answer fraction="100" format="html"><text><![CDATA[<p>Etički hakeri (White Hat)</p>]]></text></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<p>Black Hat napadači</p>]]></text></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<p>Haktivisti bez ovlašćenja</p>]]></text></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<p>Script kiddies</p>]]></text></answer>
+  </question>
+  <question type="multichoice">
+    <name><text>1.3 Nacionalni CERT</text></name>
+    <questiontext format="html"><text><![CDATA[<p>Koja institucija u Republici Srbiji vodi Nacionalni CERT za prijavu bezbednosnih incidenata?</p>]]></text></questiontext>
+    <defaultgrade>2.0000000</defaultgrade>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answer fraction="100" format="html"><text><![CDATA[<p>RATEL</p>]]></text></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<p>Narodna banka Srbije</p>]]></text></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<p>Privredna komora Srbije</p>]]></text></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<p>Agencija za privredne registre</p>]]></text></answer>
+  </question>
+  <question type="cyberlab">
+    <name><text>1.4 Redosled faza napada</text></name>
+    <questiontext format="html"><text><![CDATA[<p>Poređajte pet faza napada ispravnim redosledom (<code>recon, scan, access, persist, cover</code>).</p><div class="cyberlab-embed" data-cyberlab='{"schema":"cyberlab-v1","preset":"attack-phases"}'></div>]]></text></questiontext>
+    <defaultgrade>10.0000000</defaultgrade>
+    <config><![CDATA[{"schema":"cyberlab-v1","module":"forensics_logs","mode":"ctf","seed":"dynamic","grading":{"type":"composite","steps":[{"id":"seq","type":"order","weight":100,"items":["recon","scan","access","persist","cover"]}]}}]]></config>
+  </question>
+  <question type="cyberlab">
+    <name><text>1.5 Prijava incidenta (CERT)</text></name>
+    <questiontext format="html"><text><![CDATA[<p>Analizirajte scenario fišinga i zaraze trojancem i navedite dve ključne prve mere (<code>isolate</code>, <code>reset</code>).</p><div class="cyberlab-embed" data-cyberlab='{"schema":"cyberlab-v1","preset":"cert-report"}'></div>]]></text></questiontext>
+    <defaultgrade>10.0000000</defaultgrade>
+    <config><![CDATA[{"schema":"cyberlab-v1","module":"forensics_logs","mode":"ctf","seed":"dynamic","grading":{"type":"composite","steps":[{"id":"measures","type":"forensics_select","weight":100,"items":["isolate","reset"]}]}}]]></config>
+  </question>
+</quiz>

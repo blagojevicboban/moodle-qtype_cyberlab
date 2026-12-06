@@ -168,4 +168,43 @@ final class grader_test extends \basic_testcase {
         $this->assertContains('error_stepempty', $errors);
         $this->assertContains('error_pattern', $errors);
     }
+
+    /**
+     * Vigenere partner challenge, personal hash crack list, access matrix and ordered steps.
+     */
+    public function test_pair_hash_matrix_and_order(): void {
+        $gen = new generator('secret-salt', 77, 'nonce-pair');
+        $flag = $gen->flag('pair');
+        $key = $gen->pair_key('pair');
+        $cipher = generator::vigenere_shift($flag, $key);
+        $this->assertSame($flag, generator::vigenere_shift($cipher, $key, true));
+
+        $steps = [
+            ['id' => 'pair', 'type' => 'dynamic_flag', 'weight' => 25, 'encoding' => 'vigenere'],
+            ['id' => 'crack', 'type' => 'hash_crack', 'weight' => 25, 'hashtype' => 'sha256salt'],
+            ['id' => 'acl', 'type' => 'matrix', 'weight' => 25, 'triples' => ['teacher: grades=w, exams=f', 'student: grades=r']],
+            ['id' => 'seq', 'type' => 'order', 'weight' => 25, 'items' => ['recon', 'scan', 'access', 'persist', 'cover']],
+        ];
+        $this->assertSame([], stepform::validate($steps));
+
+        $text = grader::apply_placeholders('Pair: {challenge:pair} Hashes: {hashes:crack}', $steps, $gen);
+        $this->assertStringContainsString($key, $text);
+        $this->assertStringContainsString($cipher, $text);
+        $this->assertStringNotContainsString($flag, $text);
+        $this->assertStringContainsString('alice:', $text);
+
+        $hashes = $gen->hash_list('crack', 'sha256salt');
+        $response = [
+            'step_pair' => $flag,
+            'step_crack' => implode(', ', array_reverse($hashes['passwords'])),
+            'step_acl' => "student:grades=r\nteacher:exams=f\nteacher:grades=w\nguest:grades=-",
+            'step_seq' => 'recon -> scan -> access -> persist -> cover',
+        ];
+        $grade = grader::grade($steps, $response, $gen);
+        $this->assertEqualsWithDelta(1.0, $grade['fraction'], 1e-6);
+
+        $wrong = $response;
+        $wrong['step_seq'] = 'scan -> recon -> access -> persist -> cover';
+        $this->assertEqualsWithDelta(0.75, grader::grade($steps, $wrong, $gen)['fraction'], 1e-6);
+    }
 }

@@ -114,6 +114,15 @@ class stepform {
                     }
                 }
                 break;
+            case 'hash_crack':
+                $step['hashtype'] = in_array($option, grader::HASH_TYPES, true) ? $option : 'md5';
+                break;
+            case 'matrix':
+                $step['triples'] = $lines;
+                break;
+            case 'order':
+                $step['items'] = $lines;
+                break;
         }
         return $step;
     }
@@ -156,6 +165,15 @@ class stepform {
                 foreach (['minlength', 'minentropy', 'classes'] as $key) {
                     $lines[] = $key . '=' . (int)($step[$key] ?? 0);
                 }
+                break;
+            case 'hash_crack':
+                $option = (string)($step['hashtype'] ?? 'md5');
+                break;
+            case 'matrix':
+                $lines = $step['triples'] ?? [];
+                break;
+            case 'order':
+                $lines = $step['items'] ?? [];
                 break;
         }
         return ['type' => $type, 'id' => (string)($step['id'] ?? ''), 'weight' => (int)($step['weight'] ?? 0),
@@ -266,7 +284,12 @@ class stepform {
                 return $ids ? [] : ['error_stepempty'];
             case 'dynamic_flag':
             case 'password_policy':
+            case 'hash_crack':
                 return [];
+            case 'matrix':
+                return grader::parse_matrix(implode("\n", $step['triples'] ?? [])) ? [] : ['error_stepempty'];
+            case 'order':
+                return ($step['items'] ?? []) ? [] : ['error_stepempty'];
         }
         return ['error_steptype'];
     }

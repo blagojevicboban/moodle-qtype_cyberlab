@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="category">
+    <category><text>$course$/top/Zaštita IS IV (plan 2024)/2. Osnovi kriptologije</text></category>
+  </question>
+  <question type="cyberlab">
+    <name><text>2.1 Cezarova šifra (lična zastavica)</text></name>
+    <questiontext format="html"><text><![CDATA[<p>Dešifrujte ličnu poruku: <code>{challenge:f1}</code></p><div class="cyberlab-embed" data-cyberlab='{"schema":"cyberlab-v1","preset":"caesar-brute"}'></div>]]></text></questiontext>
+    <defaultgrade>10.0000000</defaultgrade>
+    <config><![CDATA[{"schema":"cyberlab-v1","module":"crypto_classic","mode":"ctf","seed":"dynamic","grading":{"type":"composite","steps":[{"id":"f1","type":"dynamic_flag","weight":100,"encoding":"caesar"}]}}]]></config>
+  </question>
+  <question type="cyberlab">
+    <name><text>2.2 Vižner u paru (lični ključ)</text></name>
+    <questiontext format="html"><text><![CDATA[<p>Dobili ste poruku od para: <code>{challenge:pair}</code>. Dešifrujte je u Vižner alatu.</p><div class="cyberlab-embed" data-cyberlab='{"schema":"cyberlab-v1","preset":"vigenere"}'></div>]]></text></questiontext>
+    <defaultgrade>10.0000000</defaultgrade>
+    <config><![CDATA[{"schema":"cyberlab-v1","module":"crypto_classic","mode":"ctf","seed":"dynamic","grading":{"type":"composite","steps":[{"id":"pair","type":"dynamic_flag","weight":100,"encoding":"vigenere"}]}}]]></config>
+  </question>
+  <question type="cyberlab">
+    <name><text>2.3 Steganografija (LSB u PNG slici)</text></name>
+    <questiontext format="html"><text><![CDATA[<p>Izvucite ličnu zastavicu skrivenu u donjim bitovima ove slike:</p><p>{challenge:pic}</p><div class="cyberlab-embed" data-cyberlab='{"schema":"cyberlab-v1","preset":"stego-extract"}'></div>]]></text></questiontext>
+    <defaultgrade>10.0000000</defaultgrade>
+    <config><![CDATA[{"schema":"cyberlab-v1","module":"forensics_logs","mode":"ctf","seed":"dynamic","grading":{"type":"composite","steps":[{"id":"pic","type":"dynamic_flag","weight":100,"encoding":"png"}]}}]]></config>
+  </question>
+  <question type="cyberlab">
+    <name><text>2.4 Modularno stepenovanje i Diffie-Hellman</text></name>
+    <questiontext format="html"><text><![CDATA[<p>Za lične vrednosti p={prime:p:40:120}, g=5, a={num:a:3:25} izračunajte javnu vrednost A = g^a mod p.</p><div class="cyberlab-embed" data-cyberlab='{"schema":"cyberlab-v1","preset":"modmath"}'></div>]]></text></questiontext>
+    <defaultgrade>10.0000000</defaultgrade>
+    <config><![CDATA[{"schema":"cyberlab-v1","module":"crypto_modern","mode":"ctf","seed":"dynamic","grading":{"type":"composite","steps":[{"id":"dh","type":"crypto_calc","weight":100,"fields":[{"id":"puba","label":"A","expected":"calc:modpow(5, a, p)","tolerance":0}]}]}}]]></config>
+  </question>
+  <question type="cyberlab">
+    <name><text>2.5 SHA-256 heš lične reči</text></name>
+    <questiontext format="html"><text><![CDATA[<p>Izračunajte SHA-256 heš reči <code>{word:w}</code>.</p><div class="cyberlab-embed" data-cyberlab='{"schema":"cyberlab-v1","preset":"hash-compare"}'></div>]]></text></questiontext>
+    <defaultgrade>10.0000000</defaultgrade>
+    <config><![CDATA[{"schema":"cyberlab-v1","module":"crypto_modern","mode":"ctf","seed":"dynamic","grading":{"type":"composite","steps":[{"id":"h","type":"crypto_calc","weight":100,"fields":[{"id":"digest","label":"SHA-256","expected":"calc:sha256(w)","tolerance":0}]}]}}]]></config>
+  </question>
+  <question type="cyberlab">
+    <name><text>2.6 AES-128 prva runda</text></name>
+    <questiontext format="html"><text><![CDATA[<p>Za ključ <code>{hex:k:32}</code> i blok <code>{hex:b:32}</code> izračunajte stanje posle 1. runde AES-128.</p><div class="cyberlab-embed" data-cyberlab='{"schema":"cyberlab-v1","preset":"aes-round"}'></div>]]></text></questiontext>
+    <defaultgrade>10.0000000</defaultgrade>
+    <config><![CDATA[{"schema":"cyberlab-v1","module":"crypto_modern","mode":"ctf","seed":"dynamic","grading":{"type":"composite","steps":[{"id":"aes","type":"crypto_calc","weight":100,"fields":[{"id":"r1","label":"Round 1","expected":"calc:aesround(1, k, b)","tolerance":0}]}]}}]]></config>
+  </question>
+</quiz>

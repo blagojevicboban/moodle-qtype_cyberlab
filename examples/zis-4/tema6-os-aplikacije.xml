@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="category">
+    <category><text>$course$/top/Zaštita IS IV (plan 2024)/6. Sigurnost OS-a i aplikacija</text></category>
+  </question>
+  <question type="cyberlab">
+    <name><text>6.1 SQL Injection popravka</text></name>
+    <questiontext format="html"><text><![CDATA[<p>Popravite ranjiv SQL upit korišćenjem parametrizovanog upita (<code>prepare</code> / <code>?</code>).</p><div class="cyberlab-embed" data-cyberlab='{"schema":"cyberlab-v1","preset":"sqli-login"}'></div>]]></text></questiontext>
+    <defaultgrade>10.0000000</defaultgrade>
+    <config><![CDATA[{"schema":"cyberlab-v1","module":"appsec_sqli","mode":"ctf","seed":"dynamic","grading":{"type":"composite","steps":[{"id":"fix","type":"code_fix_pattern","weight":100,"must":["prepare|\\?"],"mustnot":["\\$_POST|\\$_GET|\\+\\s*user"]}]}}]]></config>
+  </question>
+  <question type="cyberlab">
+    <name><text>6.2 Reflektovani XSS</text></name>
+    <questiontext format="html"><text><![CDATA[<p>Popravite reflektovani XSS bezbednim izlaznim kodiranjem (<code>textContent</code> ili <code>htmlspecialchars</code>).</p><div class="cyberlab-embed" data-cyberlab='{"schema":"cyberlab-v1","preset":"xss-reflected"}'></div>]]></text></questiontext>
+    <defaultgrade>10.0000000</defaultgrade>
+    <config><![CDATA[{"schema":"cyberlab-v1","module":"appsec_xss","mode":"ctf","seed":"dynamic","grading":{"type":"composite","steps":[{"id":"fix","type":"code_fix_pattern","weight":100,"must":["textContent|htmlspecialchars|escape"],"mustnot":["innerHTML"]}]}}]]></config>
+  </question>
+  <question type="cyberlab">
+    <name><text>6.3 CSRF zaštita</text></name>
+    <questiontext format="html"><text><![CDATA[<p>Navedite dva mehanizma odbrane od CSRF napada (<code>samesite</code>, <code>token</code>, <code>origin</code>).</p><div class="cyberlab-embed" data-cyberlab='{"schema":"cyberlab-v1","preset":"csrf"}'></div>]]></text></questiontext>
+    <defaultgrade>10.0000000</defaultgrade>
+    <config><![CDATA[{"schema":"cyberlab-v1","module":"forensics_logs","mode":"ctf","seed":"dynamic","grading":{"type":"composite","steps":[{"id":"def","type":"forensics_select","weight":100,"items":["samesite","token"]}]}}]]></config>
+  </question>
+  <question type="cyberlab">
+    <name><text>6.4 Eskalacija privilegija (Linux)</text></name>
+    <questiontext format="html"><text><![CDATA[<p>Pronađite tri stvarna propusta za eskalaciju privilegija u izveštaju.</p><div class="cyberlab-embed" data-cyberlab='{"schema":"cyberlab-v1","preset":"privesc"}'></div>]]></text></questiontext>
+    <defaultgrade>10.0000000</defaultgrade>
+    <config><![CDATA[{"schema":"cyberlab-v1","module":"forensics_logs","mode":"ctf","seed":"dynamic","grading":{"type":"composite","steps":[{"id":"items","type":"forensics_select","weight":100,"items":["suid_find","sudo_vim","cron_writable"]}]}}]]></config>
+  </question>
+  <question type="cyberlab">
+    <name><text>6.5 Ojačavanje veb servera</text></name>
+    <questiontext format="html"><text><![CDATA[<p>Koja vrednost direktive <code>ServerTokens</code> u Apache konfiguraciji skriva verzije OS-a i modula?</p><div class="cyberlab-embed" data-cyberlab='{"schema":"cyberlab-v1","preset":"webserver-harden"}'></div>]]></text></questiontext>
+    <defaultgrade>10.0000000</defaultgrade>
+    <config><![CDATA[{"schema":"cyberlab-v1","module":"forensics_logs","mode":"ctf","seed":"dynamic","grading":{"type":"composite","steps":[{"id":"tok","type":"flag","weight":100,"answers":["Prod"],"casesensitive":false}]}}]]></config>
+  </question>
+  <question type="cyberlab">
+    <name><text>6.6 OAuth 2.0 i PKCE</text></name>
+    <questiontext format="html"><text><![CDATA[<p>Koju metodu heširanja koristi PKCE izazov (<code>code_challenge_method</code>)?</p><div class="cyberlab-embed" data-cyberlab='{"schema":"cyberlab-v1","preset":"oauth-pkce"}'></div>]]></text></questiontext>
+    <defaultgrade>10.0000000</defaultgrade>
+    <config><![CDATA[{"schema":"cyberlab-v1","module":"forensics_logs","mode":"ctf","seed":"dynamic","grading":{"type":"composite","steps":[{"id":"m","type":"flag","weight":100,"answers":["S256"],"casesensitive":false}]}}]]></config>
+  </question>
+</quiz>

@@ -85,6 +85,12 @@ class qtype_cyberlab_renderer extends qtype_renderer {
             $out .= $this->field($qa, $id, get_string('selectitems', 'qtype_cyberlab'), $response, $attrs);
         } else if ($type === 'password_policy') {
             $out .= $this->field($qa, $id, get_string('yourpassword', 'qtype_cyberlab'), $response, $attrs);
+        } else if ($type === 'hash_crack') {
+            $out .= $this->field($qa, $id, get_string('crackedpasswords', 'qtype_cyberlab'), $response, $attrs);
+        } else if ($type === 'matrix') {
+            $out .= $this->field($qa, $id, get_string('matrixanswer', 'qtype_cyberlab'), $response, $attrs, true);
+        } else if ($type === 'order') {
+            $out .= $this->field($qa, $id, get_string('orderitems', 'qtype_cyberlab'), $response, $attrs);
         } else {
             $attrs['placeholder'] = 'FLAG{...}';
             $out .= $this->field($qa, $id, get_string('answer', 'qtype_cyberlab'), $response, $attrs);

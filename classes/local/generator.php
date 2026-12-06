@@ -157,6 +157,16 @@ class generator {
         return ['shift' => $shift, 'ciphertext' => self::caesar_shift($plaintext, $shift)];
     }
 
+    /** @var string[] Weak passwords from CyberLab's built-in dictionary, for personal hash cracking tasks. */
+    private const CRACK_WORDS = [
+        'dragon', 'monkey', 'summer', 'winter', 'spring', 'autumn', 'school', 'student',
+        'teacher', 'secret', 'guitar', 'soccer', 'tiger', 'shadow', 'flower', 'cookie',
+        'banana', 'orange', 'purple', 'silver', 'rocket', 'planet', 'matrix', 'ninja',
+    ];
+
+    /** @var string[] User names for personal hash cracking tasks. */
+    private const CRACK_USERS = ['alice', 'bob', 'carol', 'dave', 'erin', 'frank'];
+
     /**
      * Shift the letters of a text.
      *
@@ -170,5 +180,80 @@ class generator {
             $base = ctype_upper($m[0]) ? 65 : 97;
             return chr($base + (ord($m[0]) - $base + $shift) % 26);
         }, $text);
+    }
+
+    /**
+     * A 6-letter upper-case key for a simulated partner exercise (Vigenere).
+     *
+     * @param string $label
+     * @return string
+     */
+    public function pair_key(string $label): string {
+        $key = '';
+        for ($i = 0; $i < 6; $i++) {
+            $key .= chr(65 + $this->int('pairkey/' . $label . '/' . $i, 0, 25));
+        }
+        return $key;
+    }
+
+    /**
+     * Vigenere cipher matching filter_cyberlab/lib/classic.js (only A-Z/a-z are shifted and advance the key).
+     *
+     * @param string $text
+     * @param string $key
+     * @param bool $decrypt
+     * @return string
+     */
+    public static function vigenere_shift(string $text, string $key, bool $decrypt = false): string {
+        $clean = preg_replace('/[^A-Za-z]/', '', strtoupper($key));
+        if ($clean === '' || $clean === null) {
+            return $text;
+        }
+        $klen = strlen($clean);
+        $ki = 0;
+        $out = '';
+        $len = strlen($text);
+        for ($i = 0; $i < $len; $i++) {
+            $ch = $text[$i];
+            if (($ch >= 'A' && $ch <= 'Z') || ($ch >= 'a' && $ch <= 'z')) {
+                $base = ($ch >= 'A' && $ch <= 'Z') ? 65 : 97;
+                $shift = ord($clean[$ki % $klen]) - 65;
+                if ($decrypt) {
+                    $shift = -$shift;
+                }
+                $out .= chr($base + (((ord($ch) - $base + $shift) % 26) + 26) % 26);
+                $ki++;
+            } else {
+                $out .= $ch;
+            }
+        }
+        return $out;
+    }
+
+    /**
+     * A personal list of three users with weak passwords and their hashes (md5 or sha256salt).
+     *
+     * @param string $label step id
+     * @param string $type md5 or sha256salt
+     * @return array ['passwords' => string[], 'lines' => string[]]
+     */
+    public function hash_list(string $label, string $type = 'md5'): array {
+        $pool = self::CRACK_WORDS;
+        $passwords = [];
+        $lines = [];
+        for ($i = 0; $i < 3; $i++) {
+            $idx = $this->int('crack/' . $label . '/' . $i, 0, count($pool) - 1);
+            $pw = $pool[$idx];
+            array_splice($pool, $idx, 1);
+            $passwords[] = $pw;
+            $user = self::CRACK_USERS[$i];
+            if ($type === 'sha256salt') {
+                $salt = $this->hex('cracksalt/' . $label . '/' . $i, 6);
+                $lines[] = $user . ':' . $salt . ':' . hash('sha256', $salt . $pw);
+            } else {
+                $lines[] = $user . ':' . md5($pw);
+            }
+        }
+        return ['passwords' => $passwords, 'lines' => $lines];
     }
 }

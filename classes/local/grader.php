@@ -47,7 +47,10 @@ class grader {
     public const FIELD_SEPARATOR = '__';
 
     /** Encodings of a personal flag. */
-    public const ENCODINGS = ['caesar', 'base64', 'hex', 'png'];
+    public const ENCODINGS = ['caesar', 'vigenere', 'base64', 'hex', 'png'];
+
+    /** Hash types of a personal hash cracking step. */
+    public const HASH_TYPES = ['md5', 'sha256salt'];
 
     /** Passwords that never pass a password policy. */
     private const COMMON_PASSWORDS = ['password', 'password1', '123456', '12345678', 'qwerty', 'letmein', 'welcome', 'admin',
@@ -148,6 +151,17 @@ class grader {
                 return count($fields) > 0;
             case 'password_policy':
                 return self::check_password($step, $given('step_' . $id));
+            case 'hash_crack':
+                if ($generator === null) {
+                    return false;
+                }
+                $hashtype = in_array($step['hashtype'] ?? '', self::HASH_TYPES, true) ? $step['hashtype'] : 'md5';
+                $list = $generator->hash_list($id, $hashtype);
+                return self::check_set($list['passwords'], $given('step_' . $id));
+            case 'matrix':
+                return self::check_matrix($step['triples'] ?? [], $given('step_' . $id));
+            case 'order':
+                return self::check_order($step['items'] ?? [], $given('step_' . $id));
         }
         return false;
     }
@@ -296,6 +310,73 @@ class grader {
     }
 
     /**
+     * Parse an access control matrix into a sorted unique list of lower-case user:resource=right triples.
+     * Accepts both "user: res1=r, res2=w" (one user per line) and "user:res=r" (one triple per line).
+     *
+     * @param string $text
+     * @return string[]
+     */
+    public static function parse_matrix(string $text): array {
+        $triples = [];
+        $lines = preg_split('/\R/u', mb_strtolower($text)) ?: [];
+        foreach ($lines as $line) {
+            $line = trim($line);
+            if ($line === '' || strpos($line, ':') === false) {
+                continue;
+            }
+            [$subject, $rest] = explode(':', $line, 2);
+            $subject = trim($subject);
+            if ($subject === '') {
+                continue;
+            }
+            foreach (preg_split('/[,;]+/u', $rest, -1, PREG_SPLIT_NO_EMPTY) ?: [] as $entry) {
+                $parts = explode('=', trim($entry), 2);
+                if (count($parts) !== 2) {
+                    continue;
+                }
+                $resource = trim($parts[0]);
+                $right = trim($parts[1]);
+                if ($resource === '' || $right === '' || $right === '-' || $right === 'none') {
+                    continue;
+                }
+                $triples[] = $subject . ':' . $resource . '=' . $right;
+            }
+        }
+        $triples = array_values(array_unique($triples));
+        sort($triples);
+        return $triples;
+    }
+
+    /**
+     * Does the student's access control matrix match the expected triples?
+     *
+     * @param array $expected
+     * @param string $given
+     * @return bool
+     */
+    public static function check_matrix(array $expected, string $given): bool {
+        $want = self::parse_matrix(implode("\n", array_map('strval', $expected)));
+        return $want !== [] && $want === self::parse_matrix($given);
+    }
+
+    /**
+     * Does the student's ordered list match the expected order?
+     *
+     * @param array $expected
+     * @param string $given
+     * @return bool
+     */
+    public static function check_order(array $expected, string $given): bool {
+        $want = array_values(array_filter(array_map(
+            static fn($v) => mb_strtolower(trim((string)$v)),
+            $expected
+        ), 'strlen'));
+        $got = preg_split('/(?:\s*->\s*|[,;\r\n])+/u', mb_strtolower($given), -1, PREG_SPLIT_NO_EMPTY);
+        $got = array_values(array_filter(array_map('trim', $got === false ? [] : $got), 'strlen'));
+        return $want !== [] && $want === $got;
+    }
+
+    /**
      * The personal flag of a step as it is shown to the student: encoded, never in the clear.
      *
      * @param generator $generator
@@ -306,6 +387,10 @@ class grader {
     public static function challenge(generator $generator, string $stepid, string $encoding): string {
         $flag = $generator->flag($stepid);
         switch ($encoding) {
+            case 'vigenere':
+                $key = $generator->pair_key($stepid);
+                $cipher = generator::vigenere_shift($flag, $key);
+                return get_string('pair_challenge', 'qtype_cyberlab', ['key' => $key, 'ciphertext' => $cipher]);
             case 'base64':
                 return base64_encode($flag);
             case 'hex':
@@ -318,9 +403,9 @@ class grader {
     }
 
     /**
-     * Replace the placeholders of the question text: {challenge:stepid} with the personal encoded flag, {ip:name} with
-     * a personal address from a documentation range and the personal parameters of calc ({num:a}, {prime:p}, {hex:k},
-     * {word:w}). Without a generator they become a question mark.
+     * Replace the placeholders of the question text: {challenge:stepid} with the personal encoded flag, {hashes:stepid}
+     * with a personal password hash list, {ip:name} with a personal address from a documentation range and the personal
+     * parameters of calc ({num:a}, {prime:p}, {hex:k}, {word:w}). Without a generator they become a question mark.
      *
      * @param string $text question text (HTML)
      * @param array[] $steps
@@ -329,21 +414,36 @@ class grader {
      */
     public static function apply_placeholders(string $text, array $steps, ?generator $generator): string {
         $encodings = [];
+        $hashtypes = [];
         foreach ($steps as $step) {
             if (($step['type'] ?? '') === 'dynamic_flag') {
                 $encoding = $step['encoding'] ?? '';
                 $encodings[(string)$step['id']] = in_array($encoding, self::ENCODINGS, true) ? $encoding : 'caesar';
+            } else if (($step['type'] ?? '') === 'hash_crack') {
+                $hashtype = $step['hashtype'] ?? '';
+                $hashtypes[(string)$step['id']] = in_array($hashtype, self::HASH_TYPES, true) ? $hashtype : 'md5';
             }
         }
         $text = calc::apply($text, $generator);
-        return preg_replace_callback('/\{(challenge|ip):([a-z][a-z0-9]{0,15})\}/', function ($m) use ($encodings, $generator) {
-            if ($generator === null) {
-                return '?';
-            }
-            if ($m[1] === 'ip') {
-                return $generator->ip('ip/' . $m[2]);
-            }
-            return isset($encodings[$m[2]]) ? self::challenge($generator, $m[2], $encodings[$m[2]]) : $m[0];
-        }, $text);
+        return preg_replace_callback(
+            '/\{(challenge|hashes|ip):([a-z][a-z0-9]{0,15})\}/',
+            function ($m) use ($encodings, $hashtypes, $generator) {
+                if ($generator === null) {
+                    return '?';
+                }
+                if ($m[1] === 'ip') {
+                    return $generator->ip('ip/' . $m[2]);
+                }
+                if ($m[1] === 'hashes') {
+                    if (!isset($hashtypes[$m[2]])) {
+                        return $m[0];
+                    }
+                    $list = $generator->hash_list($m[2], $hashtypes[$m[2]]);
+                    return '<pre class="cyberlab-hashes">' . htmlspecialchars(implode("\n", $list['lines']), ENT_QUOTES) . '</pre>';
+                }
+                return isset($encodings[$m[2]]) ? self::challenge($generator, $m[2], $encodings[$m[2]]) : $m[0];
+            },
+            $text
+        );
     }
 }

@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.3.0 (2026120600), 2026-12-06
 
 - Personal numbers in the question text: `{num:a}`, `{prime:p}`, `{hex:k}`, `{word:w}` (with optional ranges), different for
   every student and attempt.
@@ -11,6 +11,9 @@
 - Fixed: the Serbian (Cyrillic) help text of the steps had the keywords turned into Cyrillic (`{challenge:id}`, `minlength=`).
 - Personal flag as a picture: the encoding "Picture" puts into `{challenge:id}` a small PNG made on the server (no GD needed) with the
   flag in the least significant bits of the red channel; different for every student and attempt.
+- Partner Vigenere encoding (`vigenere`) for `dynamic_flag` (simulated partner key and ciphertext per student).
+- New graded step types: `hash_crack` (personal MD5 or salted SHA-256 hash list via `{hashes:id}`), `matrix` (access control matrix triples), and `order` (ordered sequence of items).
+- Moodle XML question bank for the 2024 curriculum in `examples/zis-4/` (excluded from release ZIPs via `.gitattributes`).
 
 ## 0.2.1 - 2026-12-05 (stable)
 - The question type icon is the lock, as in the TinyMCE plugin.

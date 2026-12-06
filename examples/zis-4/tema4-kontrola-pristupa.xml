@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="category">
+    <category><text>$course$/top/Zaštita IS IV (plan 2024)/4. Kontrola pristupa</text></category>
+  </question>
+  <question type="cyberlab">
+    <name><text>4.1 Politika jake lozinke</text></name>
+    <questiontext format="html"><text><![CDATA[<p>Osmislite vežbovnu lozinku dužine bar 12 znakova, entropije bar 70 bita i sa bar 3 klase znakova.</p><div class="cyberlab-embed" data-cyberlab='{"schema":"cyberlab-v1","preset":"password-entropy"}'></div>]]></text></questiontext>
+    <defaultgrade>10.0000000</defaultgrade>
+    <config><![CDATA[{"schema":"cyberlab-v1","module":"password_lab","mode":"ctf","seed":"dynamic","grading":{"type":"composite","steps":[{"id":"pw","type":"password_policy","weight":100,"minlength":12,"minentropy":70,"classes":3}]}}]]></config>
+  </question>
+  <question type="cyberlab">
+    <name><text>4.2 Razbijanje lične liste MD5 heševa</text></name>
+    <questiontext format="html"><text><![CDATA[<p>Razbijte ličnu listu MD5 heševa u alatu za napad rečnikom i upišite sve tri lozinke:</p>{hashes:crack}<div class="cyberlab-embed" data-cyberlab='{"schema":"cyberlab-v1","preset":"crack-md5"}'></div>]]></text></questiontext>
+    <defaultgrade>10.0000000</defaultgrade>
+    <config><![CDATA[{"schema":"cyberlab-v1","module":"password_lab","mode":"ctf","seed":"dynamic","grading":{"type":"composite","steps":[{"id":"crack","type":"hash_crack","weight":100,"hashtype":"md5"}]}}]]></config>
+  </question>
+  <question type="cyberlab">
+    <name><text>4.3 Razbijanje soljenih SHA-256 heševa</text></name>
+    <questiontext format="html"><text><![CDATA[<p>Razbijte ličnu listu soljenih SHA-256 heševa:</p>{hashes:salt}<div class="cyberlab-embed" data-cyberlab='{"schema":"cyberlab-v1","preset":"crack-salted"}'></div>]]></text></questiontext>
+    <defaultgrade>10.0000000</defaultgrade>
+    <config><![CDATA[{"schema":"cyberlab-v1","module":"password_lab","mode":"ctf","seed":"dynamic","grading":{"type":"composite","steps":[{"id":"salt","type":"hash_crack","weight":100,"hashtype":"sha256salt"}]}}]]></config>
+  </question>
+  <question type="cyberlab">
+    <name><text>4.4 Matrica kontrole pristupa (minimalne privilegije)</text></name>
+    <questiontext format="html"><text><![CDATA[<p>Dodelite minimalna prava: nastavnik menja ocene i ima pun pristup ispitima, učenik samo čita ocene.</p><div class="cyberlab-embed" data-cyberlab='{"schema":"cyberlab-v1","preset":"access-matrix"}'></div>]]></text></questiontext>
+    <defaultgrade>10.0000000</defaultgrade>
+    <config><![CDATA[{"schema":"cyberlab-v1","module":"password_lab","mode":"ctf","seed":"dynamic","grading":{"type":"composite","steps":[{"id":"acl","type":"matrix","weight":100,"triples":["teacher: grades=w, exams=f","student: grades=r"]}]}}]]></config>
+  </question>
+  <question type="cyberlab">
+    <name><text>4.5 Dvofaktorska autentifikacija (2FA)</text></name>
+    <questiontext format="html"><text><![CDATA[<p>Koji metod 2FA iz alata jedini odoleva i fišingu i zamoru push obaveštenjima?</p><div class="cyberlab-embed" data-cyberlab='{"schema":"cyberlab-v1","preset":"mfa-push"}'></div>]]></text></questiontext>
+    <defaultgrade>10.0000000</defaultgrade>
+    <config><![CDATA[{"schema":"cyberlab-v1","module":"password_lab","mode":"ctf","seed":"dynamic","grading":{"type":"composite","steps":[{"id":"mfa","type":"flag","weight":100,"answers":["fido2","webauthn","security key","sigurnosni ključ"],"casesensitive":false}]}}]]></config>
+  </question>
+</quiz>
