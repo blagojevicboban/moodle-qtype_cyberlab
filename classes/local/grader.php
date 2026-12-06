@@ -34,7 +34,8 @@ namespace qtype_cyberlab\local;
  * - dynamic_flag: encoding (caesar, base64 or hex), how the personal flag is shown in the question text;
  * - forensics_select: items (the correct set, the student lists them in any order);
  * - code_fix_pattern: must (regular expressions that all have to match), mustnot (none may match);
- * - crypto_calc: fields (list of id, label, expected, tolerance);
+ * - crypto_calc: fields (list of id, label, expected, tolerance); expected is a number, a text or, after calc:, a formula
+ *   of the personal parameters of the question text (see calc);
  * - password_policy: minlength, minentropy (bits), classes (how many of lower, upper, digit, symbol).
  *
  * @package    qtype_cyberlab
@@ -90,14 +91,16 @@ class grader {
      * @param array[] $steps
      * @param array $response response variables by name
      * @param generator|null $generator the generator of the attempt, null when there is none
+     * @param string $text the question text, where the personal parameters are defined
      * @return array ['fraction' => float, 'results' => bool[] by step id]
      */
-    public static function grade(array $steps, array $response, ?generator $generator): array {
+    public static function grade(array $steps, array $response, ?generator $generator, string $text = ''): array {
         $results = [];
         $passed = [];
+        $params = calc::params($text, $generator);
         foreach ($steps as $step) {
             $id = (string)($step['id'] ?? '');
-            $ok = self::check_step($step, $response, $generator);
+            $ok = self::check_step($step, $response, $generator, $params);
             $results[$id] = $ok;
             if ($ok) {
                 $passed[] = $id;
@@ -112,9 +115,10 @@ class grader {
      * @param array $step
      * @param array $response
      * @param generator|null $generator
+     * @param array $params the personal parameters of the question text (see calc::params)
      * @return bool
      */
-    public static function check_step(array $step, array $response, ?generator $generator): bool {
+    public static function check_step(array $step, array $response, ?generator $generator, array $params = []): bool {
         $id = (string)($step['id'] ?? '');
         $given = static function (string $name) use ($response): string {
             $value = $response[$name] ?? '';
@@ -133,7 +137,11 @@ class grader {
                 $fields = $step['fields'] ?? [];
                 foreach ($fields as $field) {
                     $name = 'step_' . $id . self::FIELD_SEPARATOR . ($field['id'] ?? '');
-                    if (!self::check_value((string)($field['expected'] ?? ''), $given($name), (float)($field['tolerance'] ?? 0))) {
+                    $expected = (string)($field['expected'] ?? '');
+                    if (calc::is_formula($expected)) {
+                        $expected = (string)calc::expected($expected, $params);
+                    }
+                    if (!self::check_value($expected, $given($name), (float)($field['tolerance'] ?? 0))) {
                         return false;
                     }
                 }
@@ -308,8 +316,9 @@ class grader {
     }
 
     /**
-     * Replace the placeholders of the question text: {challenge:stepid} with the personal encoded flag and {ip:name} with
-     * a personal address from a documentation range. Without a generator they become a notice.
+     * Replace the placeholders of the question text: {challenge:stepid} with the personal encoded flag, {ip:name} with
+     * a personal address from a documentation range and the personal parameters of calc ({num:a}, {prime:p}, {hex:k},
+     * {word:w}). Without a generator they become a question mark.
      *
      * @param string $text question text (HTML)
      * @param array[] $steps
@@ -324,6 +333,7 @@ class grader {
                 $encodings[(string)$step['id']] = in_array($encoding, self::ENCODINGS, true) ? $encoding : 'caesar';
             }
         }
+        $text = calc::apply($text, $generator);
         return preg_replace_callback('/\{(challenge|ip):([a-z][a-z0-9]{0,15})\}/', function ($m) use ($encodings, $generator) {
             if ($generator === null) {
                 return '?';

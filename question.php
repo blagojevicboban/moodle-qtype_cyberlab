@@ -215,7 +215,7 @@ class qtype_cyberlab_question extends question_graded_automatically {
      * @return array [fraction, question_state]
      */
     public function grade_response(array $response): array {
-        $fraction = grader::grade($this->get_steps(), $response, $this->get_generator())['fraction'];
+        $fraction = grader::grade($this->get_steps(), $response, $this->get_generator(), (string)$this->questiontext)['fraction'];
         return [$fraction, question_state::graded_state_for_fraction($fraction)];
     }
 
@@ -226,6 +226,6 @@ class qtype_cyberlab_question extends question_graded_automatically {
      * @return bool[] by step id
      */
     public function get_step_results(array $response): array {
-        return grader::grade($this->get_steps(), $response, $this->get_generator())['results'];
+        return grader::grade($this->get_steps(), $response, $this->get_generator(), (string)$this->questiontext)['results'];
     }
 }

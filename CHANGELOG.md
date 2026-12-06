@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+- Personal numbers in the question text: `{num:a}`, `{prime:p}`, `{hex:k}`, `{word:w}` (with optional ranges), different for
+  every student and attempt.
+- Calculation fields can be formulas, `id=calc:formula`: `modpow`, `modinv`, `gcd`, `mod`, `ecmul`, `ecadd`, `md5`, `sha1`,
+  `sha256`, `sha512`, `hex`, `b64`, `xor`, `rc4`, `aesround`, `aesecb`, `aescbc`, `caesar`, `upper`, `lower`, `len`. Only these
+  functions can run; the editing form refuses a formula that does not read correctly.
+- AES (128, 192, 256) in PHP, round by round, as in the CyberLab workspace; tests against FIPS 197, NIST SP 800-38A and OpenSSL.
+- Fixed: the Serbian (Cyrillic) help text of the steps had the keywords turned into Cyrillic (`{challenge:id}`, `minlength=`).
+
 ## 0.2.0 (2026120304), 2026-12-03
 
 - Phase 4: graded steps checked on the server: flag, personal flag, select items, code fix, calculation and password policy,
