@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Personal hash lists (`hash_crack`, `{hashes:id}`) in three more types, matching CyberLab's crack tool: `ntlm` (Windows),
+  `bcrypt` (cost 4, user:salt:digest) and `netntlmv2` (a Responder log, user::DOMAIN:challenge:NTProofStr:blob). The help
+  text of the steps now explains the personal hash list.
+
 ## 0.3.0 (2026120600), 2026-12-06
 
 - Personal numbers in the question text: `{num:a}`, `{prime:p}`, `{hex:k}`, `{word:w}` (with optional ranges), different for

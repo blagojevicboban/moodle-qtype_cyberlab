@@ -50,7 +50,7 @@ class grader {
     public const ENCODINGS = ['caesar', 'vigenere', 'base64', 'hex', 'png'];
 
     /** Hash types of a personal hash cracking step. */
-    public const HASH_TYPES = ['md5', 'sha256salt'];
+    public const HASH_TYPES = ['md5', 'ntlm', 'sha256salt', 'bcrypt', 'netntlmv2'];
 
     /** Passwords that never pass a password policy. */
     private const COMMON_PASSWORDS = ['password', 'password1', '123456', '12345678', 'qwerty', 'letmein', 'welcome', 'admin',
