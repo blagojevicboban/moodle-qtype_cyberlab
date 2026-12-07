@@ -15,6 +15,7 @@ editor and adds graded steps below; every step is checked on the server and the 
 | Code fix | writes the fixed code | `+regex` that must match, `-regex` that must not |
 | Calculation | fills a field per value (RSA n, phi, d, shared secret, AES round, curve point) | `id=value`, `id=value~tolerance` or `id=calc:formula` for personal numbers |
 | Password policy | chooses a password | `minlength=`, `minentropy=`, `classes=` |
+| Personal hash list | cracks three weak passwords with CyberLab's crack tool and lists them | hash type (MD5, NTLM, salted SHA-256, bcrypt or a Responder NetNTLMv2 log); put `{hashes:id}` into the question text |
 
 The weights of all steps add up to 100 and the grade is the sum of the weights of the passed steps (partial credit). After
 the check each step shows correct or not yet, never the expected value. `{ip:name}` in the question text becomes a personal

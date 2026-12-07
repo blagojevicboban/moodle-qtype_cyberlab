@@ -207,4 +207,45 @@ final class grader_test extends \basic_testcase {
         $wrong['step_seq'] = 'scan -> recon -> access -> persist -> cover';
         $this->assertEqualsWithDelta(0.75, grader::grade($steps, $wrong, $gen)['fraction'], 1e-6);
     }
+
+    /**
+     * NTLM, bcrypt and NetNTLMv2 give the same values as filter_cyberlab's crack tool (vectors from its lib/attacks.js
+     * and lib/bcrypt.js).
+     */
+    public function test_windows_and_bcrypt_hashes(): void {
+        $this->assertSame('8846f7eaee8fb117ad06bdd830b7586c', generator::ntlm('password'));
+        $blob = '0101000000000000c0a8d9e2b4f1d701aa11bb22cc33dd440000000002000800';
+        $proof = generator::netntlmv2('Summer2024', 'jmilic', 'FIRMA', '1a2b3c4d5e6f7081', $blob);
+        $this->assertSame('383b2bc78c116744b1958ad0bcd11c00', $proof);
+        $bcrypt = generator::bcrypt('dragon', 'Qf3kLpXz9mNc1VrS0TbhWe');
+        $this->assertSame('$2a$04$Qf3kLpXz9mNc1VrS0TbhWeMyQGP9cdGPOGAH4NL026yxTEEpqHE1.', $bcrypt);
+    }
+
+    /**
+     * Every hash type makes a personal list in the crack tool's format, and the cracked passwords pass.
+     */
+    public function test_hash_crack_types(): void {
+        $patterns = [
+            'md5' => '/^alice:[0-9a-f]{32}$/',
+            'ntlm' => '/^alice:[0-9a-f]{32}$/',
+            'sha256salt' => '/^alice:[0-9a-f]{6}:[0-9a-f]{64}$/',
+            'bcrypt' => '/^alice:[.\/A-Za-z0-9]{21}[.Oeu]:[.\/A-Za-z0-9]{31}$/',
+            'netntlmv2' => '/^alice::FIRMA:[0-9a-f]{16}:[0-9a-f]{32}:0101000000000000[0-9a-f]{48}$/',
+        ];
+        foreach ($patterns as $type => $pattern) {
+            $gen = new generator('secret-salt', 78, 'nonce-' . $type);
+            $list = $gen->hash_list('crack', $type);
+            $this->assertCount(3, $list['lines']);
+            $this->assertMatchesRegularExpression($pattern, $list['lines'][0], $type);
+            $this->assertSame($list, $gen->hash_list('crack', $type), $type);
+
+            $steps = [['id' => 'crack', 'type' => 'hash_crack', 'weight' => 100, 'hashtype' => $type]];
+            $text = grader::apply_placeholders('{hashes:crack}', $steps, $gen);
+            $this->assertStringContainsString(htmlspecialchars($list['lines'][1], ENT_QUOTES), $text, $type);
+            $right = grader::grade($steps, ['step_crack' => implode("\n", $list['passwords'])], $gen);
+            $this->assertEqualsWithDelta(1.0, $right['fraction'], 1e-6, $type);
+            $one = grader::grade($steps, ['step_crack' => $list['passwords'][0]], $gen);
+            $this->assertEqualsWithDelta(0.0, $one['fraction'], 1e-6, $type);
+        }
+    }
 }
