@@ -1,5 +1,7 @@
 # CyberLab question type for Moodle (qtype_cyberlab)
 
+**Website:** [CyberLab on CodeLab Edu](https://codelabedu.com/cybersecurity-labs-moodle) · [playground](https://codelabedu.com/play-cyberlab) · [free question packs](https://codelabedu.com/packs)
+
 Quiz questions for the CyberLab family. Every student gets a personal challenge: the server derives the values (shift of a
 cipher, attacker IP address, the flag itself) from the question id, a random per-attempt nonce and a site secret, so a
 flag copied from a classmate is wrong. The expected flag is never sent to the browser and never stored in the open.
