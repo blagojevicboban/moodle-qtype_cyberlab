@@ -27,12 +27,12 @@
   </question>
   <question type="multichoice">
     <name><text>1.3 Nacionalni CERT</text></name>
-    <questiontext format="html"><text><![CDATA[<p>Koja institucija u Republici Srbiji vodi Nacionalni CERT za prijavu bezbednosnih incidenata?</p>]]></text></questiontext>
+    <questiontext format="html"><text><![CDATA[<p>Koja institucija u Republici Srbiji, prema Zakonu o informacionoj bezbednosti, vodi Nacionalni CERT od 1. januara 2027. godine?</p>]]></text></questiontext>
     <defaultgrade>2.0000000</defaultgrade>
     <single>true</single>
     <shuffleanswers>true</shuffleanswers>
-    <answer fraction="100" format="html"><text><![CDATA[<p>RATEL</p>]]></text></answer>
-    <answer fraction="0" format="html"><text><![CDATA[<p>Narodna banka Srbije</p>]]></text></answer>
+    <answer fraction="100" format="html"><text><![CDATA[<p>Kancelarija za informacionu bezbednost</p>]]></text></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<p>RATEL</p>]]></text></answer>
     <answer fraction="0" format="html"><text><![CDATA[<p>Privredna komora Srbije</p>]]></text></answer>
     <answer fraction="0" format="html"><text><![CDATA[<p>Agencija za privredne registre</p>]]></text></answer>
   </question>
