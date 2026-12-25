@@ -23,7 +23,7 @@
   </question>
   <question type="cyberlab">
     <name><text>4.4 Matrica kontrole pristupa (minimalne privilegije)</text></name>
-    <questiontext format="html"><text><![CDATA[<p>Dodelite minimalna prava: nastavnik menja ocene i ima pun pristup ispitima, učenik samo čita ocene.</p><div class="cyberlab-embed" data-cyberlab='{"schema":"cyberlab-v1","preset":"access-matrix"}'></div>]]></text></questiontext>
+    <questiontext format="html"><text><![CDATA[<p>Dodelite minimalna prava: nastavnik menja ocene i ima pun pristup ispitima, učenik samo čita ocene. Korisnici su <code>teacher</code> i <code>student</code>, resursi <code>grades</code> i <code>exams</code>, a prava <code>r</code> (čitanje), <code>w</code> (izmena) i <code>f</code> (pun pristup).</p><div class="cyberlab-embed" data-cyberlab='{"schema":"cyberlab-v1","preset":"access-matrix"}'></div>]]></text></questiontext>
     <defaultgrade>10.0000000</defaultgrade>
     <config><![CDATA[{"schema":"cyberlab-v1","module":"password_lab","mode":"ctf","seed":"dynamic","grading":{"type":"composite","steps":[{"id":"acl","type":"matrix","weight":100,"triples":["teacher: grades=w, exams=f","student: grades=r"]}]}}]]></config>
   </question>

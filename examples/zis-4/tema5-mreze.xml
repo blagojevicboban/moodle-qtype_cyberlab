@@ -7,7 +7,7 @@
     <name><text>5.1 Skeniranje portova u dnevniku</text></name>
     <questiontext format="html"><text><![CDATA[<p>Pronađite IP adresu napadača u dnevniku mrežne barijere.</p><div class="cyberlab-embed" data-cyberlab='{"schema":"cyberlab-v1","preset":"port-scan"}'></div>]]></text></questiontext>
     <defaultgrade>10.0000000</defaultgrade>
-    <config><![CDATA[{"schema":"cyberlab-v1","module":"forensics_logs","mode":"ctf","seed":"dynamic","grading":{"type":"composite","steps":[{"id":"ip","type":"flag","weight":100,"answers":["198.51.100.42"],"casesensitive":false}]}}]]></config>
+    <config><![CDATA[{"schema":"cyberlab-v1","module":"forensics_logs","mode":"ctf","seed":"dynamic","grading":{"type":"composite","steps":[{"id":"ip","type":"flag","weight":100,"answers":["198.51.100.7"],"casesensitive":false}]}}]]></config>
   </question>
   <question type="cyberlab">
     <name><text>5.2 SSH napad grubom silom</text></name>

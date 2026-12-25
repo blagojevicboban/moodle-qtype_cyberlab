@@ -38,13 +38,13 @@
   </question>
   <question type="cyberlab">
     <name><text>1.4 Redosled faza napada</text></name>
-    <questiontext format="html"><text><![CDATA[<p>Poređajte pet faza napada ispravnim redosledom (<code>recon, scan, access, persist, cover</code>).</p><div class="cyberlab-embed" data-cyberlab='{"schema":"cyberlab-v1","preset":"attack-phases"}'></div>]]></text></questiontext>
+    <questiontext format="html"><text><![CDATA[<p>Poređajte faze napada od prve do poslednje. Upišite oznake: <code>access</code> (upad), <code>cover</code> (brisanje tragova), <code>persist</code> (zadržavanje pristupa), <code>recon</code> (izviđanje), <code>scan</code> (skeniranje).</p><div class="cyberlab-embed" data-cyberlab='{"schema":"cyberlab-v1","preset":"attack-phases"}'></div>]]></text></questiontext>
     <defaultgrade>10.0000000</defaultgrade>
     <config><![CDATA[{"schema":"cyberlab-v1","module":"forensics_logs","mode":"ctf","seed":"dynamic","grading":{"type":"composite","steps":[{"id":"seq","type":"order","weight":100,"items":["recon","scan","access","persist","cover"]}]}}]]></config>
   </question>
   <question type="cyberlab">
     <name><text>1.5 Prijava incidenta (CERT)</text></name>
-    <questiontext format="html"><text><![CDATA[<p>Analizirajte scenario fišinga i zaraze trojancem i navedite dve ključne prve mere (<code>isolate</code>, <code>reset</code>).</p><div class="cyberlab-embed" data-cyberlab='{"schema":"cyberlab-v1","preset":"cert-report"}'></div>]]></text></questiontext>
+    <questiontext format="html"><text><![CDATA[<p>Analizirajte scenario fišinga i zaraze trojancem i izaberite dve prve mere. Upišite oznake dve od ponuđenih: <code>delete_logs</code>, <code>ignore</code>, <code>isolate</code>, <code>pay</code>, <code>reset</code>.</p><div class="cyberlab-embed" data-cyberlab='{"schema":"cyberlab-v1","preset":"cert-report"}'></div>]]></text></questiontext>
     <defaultgrade>10.0000000</defaultgrade>
     <config><![CDATA[{"schema":"cyberlab-v1","module":"forensics_logs","mode":"ctf","seed":"dynamic","grading":{"type":"composite","steps":[{"id":"measures","type":"forensics_select","weight":100,"items":["isolate","reset"]}]}}]]></config>
   </question>

@@ -5,21 +5,21 @@
   </question>
   <question type="cyberlab">
     <name><text>6.1 SQL Injection popravka</text></name>
-    <questiontext format="html"><text><![CDATA[<p>Popravite ranjiv SQL upit korišćenjem parametrizovanog upita (<code>prepare</code> / <code>?</code>).</p><div class="cyberlab-embed" data-cyberlab='{"schema":"cyberlab-v1","preset":"sqli-login"}'></div>]]></text></questiontext>
+    <questiontext format="html"><text><![CDATA[<p>Popravite ranjiv SQL upit tako da korisnički unos ne može da promeni njegovo značenje.</p><div class="cyberlab-embed" data-cyberlab='{"schema":"cyberlab-v1","preset":"sqli-login"}'></div>]]></text></questiontext>
     <defaultgrade>10.0000000</defaultgrade>
     <config><![CDATA[{"schema":"cyberlab-v1","module":"appsec_sqli","mode":"ctf","seed":"dynamic","grading":{"type":"composite","steps":[{"id":"fix","type":"code_fix_pattern","weight":100,"must":["prepare|\\?"],"mustnot":["\\$_POST|\\$_GET|\\+\\s*user"]}]}}]]></config>
   </question>
   <question type="cyberlab">
     <name><text>6.2 Reflektovani XSS</text></name>
-    <questiontext format="html"><text><![CDATA[<p>Popravite reflektovani XSS bezbednim izlaznim kodiranjem (<code>textContent</code> ili <code>htmlspecialchars</code>).</p><div class="cyberlab-embed" data-cyberlab='{"schema":"cyberlab-v1","preset":"xss-reflected"}'></div>]]></text></questiontext>
+    <questiontext format="html"><text><![CDATA[<p>Popravite reflektovani XSS tako da se korisnički unos prikazuje kao tekst, a ne tumači kao HTML.</p><div class="cyberlab-embed" data-cyberlab='{"schema":"cyberlab-v1","preset":"xss-reflected"}'></div>]]></text></questiontext>
     <defaultgrade>10.0000000</defaultgrade>
     <config><![CDATA[{"schema":"cyberlab-v1","module":"appsec_xss","mode":"ctf","seed":"dynamic","grading":{"type":"composite","steps":[{"id":"fix","type":"code_fix_pattern","weight":100,"must":["textContent|htmlspecialchars|escape"],"mustnot":["innerHTML"]}]}}]]></config>
   </question>
   <question type="cyberlab">
     <name><text>6.3 CSRF zaštita</text></name>
-    <questiontext format="html"><text><![CDATA[<p>Navedite dva mehanizma odbrane od CSRF napada (<code>samesite</code>, <code>token</code>, <code>origin</code>).</p><div class="cyberlab-embed" data-cyberlab='{"schema":"cyberlab-v1","preset":"csrf"}'></div>]]></text></questiontext>
+    <questiontext format="html"><text><![CDATA[<p>Koje od ovih mera zaustavljaju CSRF napad? Upišite oznake svih takvih: <code>base64</code>, <code>https</code>, <code>longpassword</code>, <code>origin</code> (provera porekla zahteva), <code>samesite</code> (atribut kolačića), <code>token</code> (tajni token u obrascu).</p><div class="cyberlab-embed" data-cyberlab='{"schema":"cyberlab-v1","preset":"csrf"}'></div>]]></text></questiontext>
     <defaultgrade>10.0000000</defaultgrade>
-    <config><![CDATA[{"schema":"cyberlab-v1","module":"forensics_logs","mode":"ctf","seed":"dynamic","grading":{"type":"composite","steps":[{"id":"def","type":"forensics_select","weight":100,"items":["samesite","token"]}]}}]]></config>
+    <config><![CDATA[{"schema":"cyberlab-v1","module":"forensics_logs","mode":"ctf","seed":"dynamic","grading":{"type":"composite","steps":[{"id":"def","type":"forensics_select","weight":100,"items":["samesite","token","origin"]}]}}]]></config>
   </question>
   <question type="cyberlab">
     <name><text>6.4 Eskalacija privilegija (Linux)</text></name>
