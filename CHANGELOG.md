@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.0 (2026122700), 2026-12-27
+
+- Improved authoring form: localized names for all 11 CyberLab modules, per-step validation errors reported on the exact failing step field (`stepform::validate_indexed()`), and an "Insert syntax example" helper (`form-lazy.js`) for every step type.
+- Enabled full Moodle Plugin CI unconditionally (removed obsolete `CYBERLAB_MOODLE_CI` gate), added `stepform_test` and `privacy_test`, updated `description.html` with all 4 plugins, and promoted maturity to `MATURITY_BETA`.
+
 ## 0.3.1 (2026-12-25)
 
 - Import of Moodle XML: white space between two characters that need escaping (for example a space between `&` and `<`, or a line break between two HTML tags) was lost. The export now writes every field in a `<text>` element. Files of earlier versions can still be imported, without PHP warnings.

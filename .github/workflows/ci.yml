@@ -3,10 +3,7 @@ name: Moodle Plugin CI
 on: [push, pull_request]
 
 jobs:
-  # Needs filter_cyberlab, which is private until the first release: set the repository variable
-  # CYBERLAB_MOODLE_CI to true when the filter repository is public.
   test:
-    if: ${{ vars.CYBERLAB_MOODLE_CI == 'true' }}
     runs-on: ubuntu-24.04
 
     services:

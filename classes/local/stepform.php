@@ -218,34 +218,50 @@ class stepform {
     }
 
     /**
+     * Validate the steps and return error string keys indexed by MoodleQuickForm field name.
+     *
+     * @param array[] $steps
+     * @return array<string, string[]> map of field name (e.g. stepid[0], steptext[1]) to error string keys
+     */
+    public static function validate_indexed(array $steps): array {
+        if (!$steps) {
+            return ['steptype[0]' => ['error_nosteps']];
+        }
+        $errors = [];
+        $ids = [];
+        $total = 0;
+        foreach ($steps as $i => $step) {
+            $id = (string)$step['id'];
+            if (!preg_match(self::ID_PATTERN, $id) || in_array($id, $ids, true)) {
+                $errors["stepid[{$i}]"][] = 'error_stepid';
+            }
+            $ids[] = $id;
+            if ($step['weight'] <= 0) {
+                $errors["stepweight[{$i}]"][] = 'error_stepweight';
+            }
+            $total += $step['weight'];
+            foreach (self::validate_step($step) as $err) {
+                $errors["steptext[{$i}]"][] = $err;
+            }
+        }
+        if ($total !== 100) {
+            $errors['stepweight[0]'][] = 'error_weightssum';
+        }
+        return array_map(fn($list) => array_values(array_unique($list)), $errors);
+    }
+
+    /**
      * Validate the steps.
      *
      * @param array[] $steps
      * @return string[] language string identifiers of the errors, empty when valid
      */
     public static function validate(array $steps): array {
-        $errors = [];
-        if (!$steps) {
-            return ['error_nosteps'];
+        $flat = [];
+        foreach (self::validate_indexed($steps) as $list) {
+            $flat = array_merge($flat, $list);
         }
-        $ids = [];
-        $total = 0;
-        foreach ($steps as $step) {
-            $id = (string)$step['id'];
-            if (!preg_match(self::ID_PATTERN, $id) || in_array($id, $ids, true)) {
-                $errors[] = 'error_stepid';
-            }
-            $ids[] = $id;
-            if ($step['weight'] <= 0) {
-                $errors[] = 'error_stepweight';
-            }
-            $total += $step['weight'];
-            $errors = array_merge($errors, self::validate_step($step));
-        }
-        if ($total !== 100) {
-            $errors[] = 'error_weightssum';
-        }
-        return array_values(array_unique($errors));
+        return array_values(array_unique($flat));
     }
 
     /**

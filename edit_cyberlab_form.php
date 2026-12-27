@@ -46,13 +46,18 @@ class qtype_cyberlab_edit_form extends question_edit_form {
      * @param MoodleQuickForm $mform
      */
     protected function definition_inner($mform) {
+        global $PAGE;
         $mform->addElement('header', 'cyberlabheader', get_string('cyberlabheader', 'qtype_cyberlab'));
         $modules = [];
         foreach (stepform::MODULES as $module) {
-            $modules[$module] = $module;
+            $key = 'mod_' . $module;
+            $modules[$module] = get_string_manager()->string_exists($key, 'qtype_cyberlab')
+                ? get_string($key, 'qtype_cyberlab')
+                : $module;
         }
         $mform->addElement('select', 'module', get_string('module', 'qtype_cyberlab'), $modules);
         $mform->addHelpButton('module', 'module', 'qtype_cyberlab');
+        $PAGE->requires->js_call_amd('qtype_cyberlab/form-lazy', 'init', [get_string('insertexample', 'qtype_cyberlab')]);
 
         $types = [];
         foreach (self::STEP_TYPES as $type) {
@@ -139,9 +144,8 @@ class qtype_cyberlab_edit_form extends question_edit_form {
      */
     public function validation($fromform, $files) {
         $errors = parent::validation($fromform, $files);
-        $problems = stepform::validate(stepform::steps_from_data($fromform));
-        if ($problems) {
-            $errors['steptype[0]'] = implode(' ', array_map(fn($key) => get_string($key, 'qtype_cyberlab'), $problems));
+        foreach (stepform::validate_indexed(stepform::steps_from_data($fromform)) as $field => $keys) {
+            $errors[$field] = implode(' ', array_map(fn($key) => get_string($key, 'qtype_cyberlab'), $keys));
         }
         return $errors;
     }
