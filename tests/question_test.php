@@ -41,11 +41,12 @@ require_once($CFG->dirroot . '/question/engine/tests/helpers.php');
  */
 final class question_test extends \advanced_testcase {
     /**
-     * Create a saved question with a personal flag and a code fix.
+     * Create a saved question, by default with a personal flag and a code fix.
      *
+     * @param array $overrides form fields that differ
      * @return \stdClass the question data
      */
-    private function make_question(): \stdClass {
+    private function make_question(array $overrides = []): \stdClass {
         $this->resetAfterTest();
         $this->setAdminUser();
         $course = $this->getDataGenerator()->create_course();
@@ -68,6 +69,9 @@ final class question_test extends \advanced_testcase {
         $form->stepweight = [60, 40];
         $form->stepoption = ['caesar', ''];
         $form->steptext = ['', "+prepare\n-concat"];
+        foreach ($overrides as $name => $value) {
+            $form->$name = $value;
+        }
         $question = new \stdClass();
         $question->qtype = 'cyberlab';
         $question->createdby = 2;
@@ -118,6 +122,95 @@ final class question_test extends \advanced_testcase {
         $html = $quba->render_question($slot, $options);
         $this->assertStringContainsString(get_string('stepcorrect', 'qtype_cyberlab'), $html);
         $this->assertStringContainsString(get_string('stepwrong', 'qtype_cyberlab'), $html);
+    }
+
+    /**
+     * A question of every step type is rendered and has a field for each of its answers.
+     *
+     * @param string $type
+     * @param string $option
+     * @param string $text
+     * @param string[] $fields expected variable names
+     * @dataProvider step_type_provider
+     */
+    public function test_render_step_types(string $type, string $option, string $text, array $fields): void {
+        $saved = $this->make_question(['steptype' => [$type], 'stepid' => ['one'], 'stepweight' => [100],
+            'stepoption' => [$option], 'steptext' => [$text]]);
+        $quba = \question_engine::make_questions_usage_by_activity('qtype_cyberlab', \context_system::instance());
+        $quba->set_preferred_behaviour('immediatefeedback');
+        $slot = $quba->add_question(\question_bank::load_question($saved->id), 1);
+        $quba->start_all_questions();
+        $html = $quba->render_question($slot, new \question_display_options());
+        foreach ($fields as $field) {
+            $name = $quba->get_question_attempt($slot)->get_qt_field_name($field);
+            $this->assertStringContainsString('name="' . $name . '"', $html);
+        }
+    }
+
+    /**
+     * Every step type with a small valid text.
+     *
+     * @return array[]
+     */
+    public static function step_type_provider(): array {
+        $sep = local\grader::FIELD_SEPARATOR;
+        return [
+            'flag' => ['flag', '', 'FLAG{a}', ['step_one']],
+            'dynamic_flag' => ['dynamic_flag', 'caesar', '', ['step_one']],
+            'forensics_select' => ['forensics_select', '', "a\nb", ['step_one']],
+            'code_fix_pattern' => ['code_fix_pattern', '', '+prepare', ['step_one']],
+            'crypto_calc' => ['crypto_calc', '', "x=3\ny=2.5~0.1", ["step_one{$sep}x", "step_one{$sep}y"]],
+            'password_policy' => ['password_policy', '', 'minlength=8', ['step_one']],
+            'hash_crack' => ['hash_crack', 'md5', '', ['step_one']],
+            'matrix' => ['matrix', '', 'alice:file:r', ['step_one']],
+            'order' => ['order', '', "a\nb", ['step_one']],
+        ];
+    }
+
+    /**
+     * An attempt at a calculation with personal numbers: the fields are shown, a right and a wrong value are graded.
+     */
+    public function test_calculation_attempt(): void {
+        $saved = $this->make_question([
+            'questiontext' => ['text' => '<p>N={num:a:10:50}. Double and square it.</p>', 'format' => FORMAT_HTML],
+            'steptype' => ['crypto_calc', 'crypto_calc'],
+            'stepid' => ['pow', 'fix'],
+            'stepweight' => [50, 50],
+            'stepoption' => ['', ''],
+            'steptext' => ['r=calc:modpow(a, 2, 1000003)', 'r=12'],
+        ]);
+        $question = \question_bank::load_question($saved->id);
+        $quba = \question_engine::make_questions_usage_by_activity('qtype_cyberlab', \context_system::instance());
+        $quba->set_preferred_behaviour('immediatefeedback');
+        $slot = $quba->add_question($question, 1);
+        $quba->start_all_questions();
+        $html = $quba->render_question($slot, new \question_display_options());
+        $this->assertSame(1, preg_match('/N=(\d+)\./', $html, $m));
+        $sep = local\grader::FIELD_SEPARATOR;
+        $quba->process_action($slot, ["step_pow{$sep}r" => (string)((int)$m[1] ** 2), "step_fix{$sep}r" => '13', '-submit' => 1]);
+        $quba->finish_all_questions();
+        $this->assertEqualsWithDelta(0.5, $quba->get_question_mark($slot), 1e-9);
+        $html = $quba->render_question($slot, new \question_display_options());
+        $this->assertStringContainsString(get_string('stepcorrect', 'qtype_cyberlab'), $html);
+        $this->assertStringContainsString(get_string('stepwrong', 'qtype_cyberlab'), $html);
+    }
+
+    /**
+     * The exercises embedded in the example questions can be read by filter_cyberlab.
+     */
+    public function test_example_embeds(): void {
+        $count = 0;
+        foreach (glob(__DIR__ . '/../examples/*/*.xml') as $file) {
+            preg_match_all('/<div class="cyberlab-embed"([^>]*)>/', file_get_contents($file), $embeds);
+            foreach ($embeds[1] as $attributes) {
+                $this->assertSame(1, preg_match('/ data-config="([^"]+)"/', $attributes, $m), basename($file));
+                $config = json_decode(html_entity_decode($m[1]), true);
+                $this->assertSame('cyberlab-v1', $config['schema'] ?? '');
+                $this->assertContains($config['module'] ?? '', local\stepform::MODULES);
+                $count++;
+            }
+        }
+        $this->assertGreaterThan(0, $count);
     }
 
     /**

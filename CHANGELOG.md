@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.1 (2026122800), 2026-12-28
+
+- Fixed: a question with a calculation step could not be opened in a quiz ("Class grader not found").
+- The exercises in the example questions (`examples/zis-4`) are shown again; they used an old form of the embed.
+- Tests that render every step type and grade an attempt with personal numbers.
+
 ## 0.4.0 (2026122700), 2026-12-27
 
 - Improved authoring form: localized names for all 11 CyberLab modules, per-step validation errors reported on the exact failing step field (`stepform::validate_indexed()`), and an "Insert syntax example" helper (`form-lazy.js`) for every step type.

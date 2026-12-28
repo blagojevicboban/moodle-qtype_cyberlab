@@ -6,7 +6,7 @@ Quiz questions for the CyberLab family. Every student gets a personal challenge:
 cipher, attacker IP address, the flag itself) from the question id, a random per-attempt nonce and a site secret, so a
 flag copied from a classmate is wrong. The expected flag is never sent to the browser and never stored in the open.
 
-**Status: 0.2.0 alpha (phase 4).** The teacher puts the exercise into the question text with the CyberLab button of the
+**Status: beta.** The teacher puts the exercise into the question text with the CyberLab button of the
 editor and adds graded steps below; every step is checked on the server and the expected values never reach the browser.
 
 | Step type | What the student does | What the teacher enters |
