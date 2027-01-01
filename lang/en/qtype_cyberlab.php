@@ -23,6 +23,9 @@
  */
 
 $string['addstep'] = 'Add a step';
+$string['aihints'] = 'Lab Tutor hints';
+$string['aihints_desc'] = 'Allow students to ask Lab Tutor for progressive hints on this question';
+$string['aihints_help'] = 'When enabled and the optional Lab Tutor plugin (local_labtutor) is active on the site, students may ask for progressive hints without seeing the solution.';
 $string['answer'] = 'Answer';
 $string['casesensitive'] = 'Case-sensitive';
 $string['crackedpasswords'] = 'Cracked passwords (separated by commas or lines)';

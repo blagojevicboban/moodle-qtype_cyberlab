@@ -40,6 +40,9 @@ class qtype_cyberlab_renderer extends qtype_renderer {
      * @return string
      */
     public function formulation_and_controls(question_attempt $qa, question_display_options $options): string {
+        if (class_exists('\\local_labtutor\\local\\question')) {
+            \local_labtutor\local\question::mount($this->page, $qa, $options, 'cyberlab', ['shown' => true]);
+        }
         $question = $qa->get_question();
         $response = $qa->get_last_qt_data();
         $results = $options->correctness ? $question->get_step_results($response) : [];

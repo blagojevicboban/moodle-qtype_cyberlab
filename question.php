@@ -54,6 +54,9 @@ class qtype_cyberlab_question extends question_graded_automatically {
     /** @var string Random value of the current attempt (a hidden step variable); the flag is derived from it. */
     public $nonce = '';
 
+    /** @var int|bool May students ask the Lab Tutor for hints on this question. */
+    public $aihints = 0;
+
     /**
      * Create the nonce of a new attempt. Variables starting with an underscore are never sent to the browser.
      *

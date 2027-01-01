@@ -41,7 +41,7 @@ class backup_qtype_cyberlab_plugin extends backup_qtype_plugin {
         $pluginwrapper = new backup_nested_element($this->get_recommended_name());
         $plugin->add_child($pluginwrapper);
 
-        $cyberlab = new backup_nested_element('cyberlab', ['id'], ['config']);
+        $cyberlab = new backup_nested_element('cyberlab', ['id'], ['config', 'aihints']);
         $pluginwrapper->add_child($cyberlab);
 
         $cyberlab->set_source_table('qtype_cyberlab_options', ['questionid' => backup::VAR_PARENTID]);

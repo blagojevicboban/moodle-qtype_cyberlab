@@ -23,6 +23,9 @@
  */
 
 $string['addstep'] = 'Dodaj korak';
+$string['aihints'] = 'Lab Tutor nagoveštaji';
+$string['aihints_desc'] = 'Dozvoli učenicima da traže postepene nagoveštaje od Lab Tutora na ovom pitanju';
+$string['aihints_help'] = 'Kada je uključeno i opcioni plugin Lab Tutor (local_labtutor) je aktivan na sajtu, učenici mogu tražiti postepene nagoveštaje bez gotovog rešenja.';
 $string['answer'] = 'Odgovor';
 $string['casesensitive'] = 'Razlikuje velika i mala slova';
 $string['crackedpasswords'] = 'Razbijene lozinke (razdvojene zarezima ili redovima)';

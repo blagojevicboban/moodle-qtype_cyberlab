@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.0 (2027010101), 2027-01-01
+
+- New option *Lab Tutor hints* of a question: with the plugin `local_labtutor` 0.8.0 or later installed and switched on, students can ask for hints on that question, also in a quiz. Off by default. The option is kept in Moodle XML and in backups.
+
 ## 1.0.0 (2027010100), 2027-01-01
 
 - Graduated from beta to `MATURITY_STABLE` (1.0.0) alongside `filter_cyberlab` 1.0.0.

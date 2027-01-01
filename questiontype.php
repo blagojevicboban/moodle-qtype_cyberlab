@@ -43,7 +43,7 @@ class qtype_cyberlab extends question_type {
      * @return array
      */
     public function extra_question_fields(): array {
-        return ['qtype_cyberlab_options', 'config'];
+        return ['qtype_cyberlab_options', 'config', 'aihints'];
     }
 
     /**

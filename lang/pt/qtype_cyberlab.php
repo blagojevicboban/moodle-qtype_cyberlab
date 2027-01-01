@@ -25,6 +25,9 @@
 defined('MOODLE_INTERNAL') || die();
 
 $string['addstep'] = 'Adicionar uma etapa';
+$string['aihints'] = 'Dicas do Lab Tutor';
+$string['aihints_desc'] = 'Permitir que os estudantes peçam dicas progressivas ao Lab Tutor nesta questão';
+$string['aihints_help'] = 'Quando ativado e o plugin opcional Lab Tutor (local_labtutor) estiver ativo no site, os estudantes podem pedir dicas progressivas sem ver a solução.';
 $string['answer'] = 'Resposta';
 $string['casesensitive'] = 'Diferenciar maiúsculas de minúsculas';
 $string['crackedpasswords'] = 'Senhas descobertas (separadas por vírgulas ou linhas)';

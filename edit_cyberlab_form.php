@@ -99,6 +99,15 @@ class qtype_cyberlab_edit_form extends question_edit_form {
             get_string('addstep', 'qtype_cyberlab'),
             true
         );
+
+        $mform->addElement(
+            'advcheckbox',
+            'aihints',
+            get_string('aihints', 'qtype_cyberlab'),
+            get_string('aihints_desc', 'qtype_cyberlab')
+        );
+        $mform->addHelpButton('aihints', 'aihints', 'qtype_cyberlab');
+        $mform->setDefault('aihints', 0);
     }
 
     /**
