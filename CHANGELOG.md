@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.0 (2027010100), 2027-01-01
+
+- Graduated from beta to `MATURITY_STABLE` (1.0.0) alongside `filter_cyberlab` 1.0.0.
+
 ## 0.4.1 (2026122800), 2026-12-28
 
 - Fixed: a question with a calculation step could not be opened in a quiz ("Class grader not found").
